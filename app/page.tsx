@@ -34,9 +34,9 @@ const AuthorLandingPage: React.FC = () => {
           </p>
           
           <div className="flex gap-4 justify-center items-center flex-wrap">
-            <button className="bg-gray-700 text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-800 hover:-translate-y-0.5 hover:shadow-lg transition-all">
+            <Link href="/login" className="bg-gray-700 text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-800 hover:-translate-y-0.5 hover:shadow-lg transition-all">
               Start Writing
-            </button>
+            </Link>
             <Link href="/login" className="text-gray-700 px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-200 hover:-translate-y-0.5 hover:text-gray-900 transition-all">
               Sign In
             </Link>

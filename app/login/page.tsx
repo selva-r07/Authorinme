@@ -1,15 +1,23 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 const AuthorSignInPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
+  const [toast, setToast] = useState<string | null>(null);
+  const router = useRouter();
 
   const handleSubmit = () => {
     console.log('Form submitted:', { email, password, mode: activeTab });
-    alert(`${activeTab === 'signin' ? 'Signing in' : 'Signing up'} with ${email}`);
+    // show a small toast-like message (no OK button) then redirect
+    setToast(`${activeTab === 'signin' ? 'Signing in' : 'Signing up'}...`);
+    setTimeout(() => {
+      setToast(null);
+      router.push('/home');
+    }, 900);
   };
 
   return (
@@ -107,6 +115,13 @@ const AuthorSignInPage: React.FC = () => {
             >
               {activeTab === 'signin' ? 'Sign In' : 'Sign Up'}
             </button>
+
+            {/* Inline toast message (no OK) */}
+            {toast && (
+              <div className="mt-4 text-center text-sm text-white bg-gray-800 px-4 py-2 rounded-md mx-auto max-w-xs">
+                {toast}
+              </div>
+            )}
           </div>
 
           {/* Additional Options */}
